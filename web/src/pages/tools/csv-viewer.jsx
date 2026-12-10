@@ -19,8 +19,8 @@ const problems = [
 
 const stats = [
   ['Filled / Empty', 'How many rows have a value in the column, and how many are blank. Blank IDs or emails usually point to an export problem.'],
-  ['Unique', 'Distinct non-empty values. If Unique equals Filled, the column can work as a key.'],
-  ['Type', 'Number when every non-empty value parses as a number, otherwise Text.'],
+  ['Unique', 'Distinct non-empty values after trimming whitespace. A candidate key must have Empty = 0 and Unique = Filled; check that the values are also distinct in the intended data type.'],
+  ['Type', 'Number when every non-empty value parses as a number, otherwise Text (or Empty when no values are filled). Number is a stats and sorting label, not a recommendation to convert identifiers.'],
   ['Min / Max / Mean', 'Shown for number columns. Useful for spotting negative durations, zero prices, or outliers.'],
 ]
 
@@ -42,6 +42,13 @@ export default function CsvViewerPage() {
       </ToolSection>
       <ToolSection id="stats" pill="Column stats" title="Reading the column stats." subtitle="A quick data-quality check before you import.">
         <ToolTable caption="What each column statistic means" columns={['Stat', 'What it tells you']} rows={stats} />
+        <p className="mt-4 text-sm text-zinc-700">
+          Try this <a className="underline underline-offset-2" href="https://spreadsheettoapp.ai/examples/csv-permit-status.csv">four-row CSV of fictional permit IDs</a>.
+          Open the file, then choose Column stats. The <code>permit_id</code> column shows Number, Filled 4, Empty 0 and Unique 4.
+          The text IDs <code>0007</code> and <code>7</code> are distinct even though they have the same numeric value.
+          Click Edit as text and delete <code>0102</code> from the last row, leaving its comma. The stats become Filled 3, Empty 1 and Unique 3.
+          Unique still equals Filled, but the column no longer identifies every row.
+        </p>
       </ToolSection>
     </ToolPageLayout>
   )
